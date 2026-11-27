@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#17181c" />
+  <title>GinPos Business Hub</title>
+  <meta name="description" content="Bảng điều hành kinh doanh GinPos trên một màn hình." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div><strong>GinPos</strong><span>Business Hub</span></div>
+      </div>
+      <nav id="nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="dashboard"><span>◫</span>Tổng quan</button>
+        <button class="nav-item" data-view="products"><span>▦</span>Sản phẩm & giá</button>
+        <button class="nav-item" data-view="quotes"><span>▤</span>Báo giá & combo</button>
+        <button class="nav-item" data-view="orders"><span>◎</span>Khách hàng & đơn</button>
+        <button class="nav-item" data-view="fulfillment"><span>▰</span>BH · Giao hàng · COD</button>
+        <button class="nav-item" data-view="content"><span>▱</span>Lịch nội dung</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span>Việc cần làm</button>
+        <button class="nav-item" data-view="history"><span>↻</span>Lịch sử thay đổi</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="storage-pill"><i></i>Dữ liệu lưu trên thiết bị</div>
+        <button class="ghost wide" id="exportBtn">Xuất bản sao lưu</button>
+        <label class="ghost wide file-label">Khôi phục dữ liệu<input id="importInput" type="file" accept="application/json" /></label>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Mở menu">☰</button>
+        <div class="page-heading"><span id="todayLabel"></span><h1 id="pageTitle">Tổng quan</h1></div>
+        <div class="top-actions">
+          <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Tìm sản phẩm, khách hàng, đơn..." /></label>
+          <button class="icon-btn" id="themeBtn" title="Đổi giao diện">◐</button>
+          <button class="primary" id="quickAddBtn">+ Thêm nhanh</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div id="dashboardView" class="view active"></div>
+        <div id="productsView" class="view"></div>
+        <div id="quotesView" class="view"></div>
+        <div id="ordersView" class="view"></div>
+        <div id="fulfillmentView" class="view"></div>
+        <div id="contentView" class="view"></div>
+        <div id="tasksView" class="view"></div>
+        <div id="historyView" class="view"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">GINPOS</span><h2 id="modalTitle"></h2></div><button class="icon-btn" data-close>×</button></div>
+      <form id="modalForm"><div id="modalBody" class="modal-body"></div><div class="modal-actions"><button type="button" class="ghost" data-close>Hủy</button><button type="submit" class="primary">Lưu thay đổi</button></div></form>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
